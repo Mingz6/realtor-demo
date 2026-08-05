@@ -129,6 +129,23 @@
       </p>
     </div>
 
+    <!-- Filter tabs — categories come from scripts/update_videos.py's
+         auto-detection (video / shorts / live), stored per-item in videos.json. -->
+    <div class="flex justify-center gap-2 mb-8 flex-wrap">
+      <button data-filter="all" class="filter-tab px-4 py-1.5 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+        <span data-lang="en">All</span><span data-lang="zh">全部</span>
+      </button>
+      <button data-filter="video" class="filter-tab px-4 py-1.5 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+        <span data-lang="en">Videos</span><span data-lang="zh">影片</span>
+      </button>
+      <button data-filter="shorts" class="filter-tab px-4 py-1.5 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+        <span data-lang="en">Shorts</span><span data-lang="zh">短片</span>
+      </button>
+      <button data-filter="live" class="filter-tab px-4 py-1.5 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+        <span data-lang="en">Live</span><span data-lang="zh">直播</span>
+      </button>
+    </div>
+
     <!-- Mobile-first grid: 1 col on phones, 2 on tablets, 3 on desktop.
          Populated from videos.json by the script at the bottom of the page —
          that file is kept fresh by .github/workflows/update-videos.yml. -->
@@ -236,8 +253,12 @@
   <script>
     // Renders the video grid from videos.json, kept fresh by the scheduled
     // GitHub Action (.github/workflows/update-videos.yml) polling the
-    // channel's public RSS feed — no API key involved.
+    // channel's public RSS feed — no API key involved. Supports filtering by
+    // category (video / shorts / live) via the tab buttons above the grid.
     (function () {
+      var ACTIVE_TAB_CLASSES = ['bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900'];
+      var allVideos = [];
+
       function escapeHtml(str) {
         var div = document.createElement('div');
         div.textContent = str;
@@ -260,10 +281,38 @@
           '</div>';
       }
 
+      function noResultsMessage() {
+        return '' +
+          '<p class="col-span-full text-center text-slate-400 dark:text-slate-500 text-sm">' +
+            '<span data-lang="en">No videos in this category yet.</span>' +
+            '<span data-lang="zh">這個分類目前還沒有影片。</span>' +
+          '</p>';
+      }
+
+      function renderGrid(filter) {
+        var filtered = filter === 'all' ? allVideos : allVideos.filter(function (v) { return v.category === filter; });
+        document.getElementById('video-grid').innerHTML = filtered.length
+          ? filtered.map(renderVideo).join('')
+          : noResultsMessage();
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-tab').forEach(function (b) {
+            ACTIVE_TAB_CLASSES.forEach(function (c) { b.classList.remove(c); });
+          });
+          ACTIVE_TAB_CLASSES.forEach(function (c) { btn.classList.add(c); });
+          renderGrid(btn.getAttribute('data-filter'));
+        });
+      });
+
       fetch('videos.json')
         .then(function (r) { return r.json(); })
         .then(function (videos) {
-          document.getElementById('video-grid').innerHTML = videos.map(renderVideo).join('');
+          allVideos = videos;
+          var allTab = document.querySelector('.filter-tab[data-filter="all"]');
+          ACTIVE_TAB_CLASSES.forEach(function (c) { allTab.classList.add(c); });
+          renderGrid('all');
         })
         .catch(function (err) {
           console.error('Failed to load videos.json', err);

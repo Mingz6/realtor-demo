@@ -44,6 +44,29 @@ def download_thumbnail(video_id: str) -> None:
         dest.write_bytes(resp.read())
 
 
+def detect_category(video_id: str) -> str:
+    """Classify a video as 'shorts', 'live', or 'video' — no API key needed,
+    just two lightweight signals from YouTube's own public pages:
+      - /shorts/{id} stays on /shorts/ for real Shorts, redirects to /watch
+        for everything else.
+      - the watch page embeds "isLiveContent":true only for streams/VODs.
+    """
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    shorts_req = urllib.request.Request(f"https://www.youtube.com/shorts/{video_id}", headers=headers)
+    with urllib.request.urlopen(shorts_req, timeout=15) as resp:
+        if "/shorts/" in resp.geturl():
+            return "shorts"
+
+    watch_req = urllib.request.Request(f"https://www.youtube.com/watch?v={video_id}", headers=headers)
+    with urllib.request.urlopen(watch_req, timeout=15) as resp:
+        html = resp.read().decode("utf-8", errors="ignore")
+        if '"isLiveContent":true' in html:
+            return "live"
+
+    return "video"
+
+
 def main() -> None:
     root = fetch_feed()
     entries = root.findall("atom:entry", NS)[:MAX_VIDEOS]
@@ -60,6 +83,7 @@ def main() -> None:
             "title": title,
             "thumbnail": f"images/thumbnails/{video_id}.jpg",
             "url": f"https://www.youtube.com/watch?v={video_id}",
+            "category": detect_category(video_id),
         })
 
     VIDEOS_JSON.write_text(json.dumps(videos, ensure_ascii=False, indent=2) + "\n")
