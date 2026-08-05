@@ -10,7 +10,26 @@
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   .hero-bg { background: linear-gradient(135deg, #1a2b3c 0%, #2d4356 50%, #435b66 100%); }
   .video-card:hover .play-icon { transform: scale(1.15); }
+  html.lang-en [data-lang="zh"] { display: none; }
+  html.lang-zh [data-lang="en"] { display: none; }
 </style>
+<script>
+  // Runs before paint (in <head>) to avoid a flash of both languages at once.
+  (function () {
+    var STORAGE_KEY = 'site-lang';
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    var lang = (saved === 'en' || saved === 'zh') ? saved : null;
+    if (!lang) {
+      var browserLangs = navigator.languages || [navigator.language || 'en'];
+      lang = 'en';
+      for (var i = 0; i < browserLangs.length; i++) {
+        if (/^zh/i.test(browserLangs[i])) { lang = 'zh'; break; }
+      }
+    }
+    document.documentElement.className = 'lang-' + lang;
+  })();
+</script>
 </head>
 <body class="bg-white text-slate-800">
 
@@ -18,7 +37,14 @@
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
       <span class="text-lg font-semibold tracking-tight">Isabella Lui</span>
-      <a href="#contact" class="text-sm font-medium bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-slate-700 transition">Get In Touch</a>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle" type="button" class="text-xs font-medium border border-slate-200 rounded-full px-3 py-1.5 hover:bg-slate-50 transition" aria-label="Switch language">
+          <span data-lang="en">中文</span><span data-lang="zh">EN</span>
+        </button>
+        <a href="#contact" class="text-sm font-medium bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-slate-700 transition">
+          <span data-lang="en">Get In Touch</span><span data-lang="zh">聯絡我</span>
+        </a>
+      </div>
     </nav>
   </header>
 
@@ -26,18 +52,28 @@
   <section class="hero-bg text-white">
     <div class="max-w-6xl mx-auto px-5 py-16 md:py-28 flex flex-col md:flex-row items-center gap-10">
       <div class="flex-1 text-center md:text-left">
-        <p class="uppercase tracking-widest text-xs md:text-sm text-slate-300 mb-3">Vancouver Real Estate Agent</p>
+        <p class="uppercase tracking-widest text-xs md:text-sm text-slate-300 mb-3">
+          <span data-lang="en">Vancouver Real Estate Agent</span><span data-lang="zh">溫哥華地產經紀</span>
+        </p>
         <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">Isabella Lui<br class="hidden md:block" /> 帶你去看房</h1>
-        <p class="text-slate-200 md:text-lg mb-8 max-w-md mx-auto md:mx-0">9 years as a Vancouver real estate agent, 100+ homes sold, consistently ranked Top 10% — sharing real market insight through weekly video walkthroughs.</p>
+        <p class="text-slate-200 md:text-lg mb-8 max-w-md mx-auto md:mx-0">
+          <span data-lang="en">9 years as a Vancouver real estate agent, 100+ homes sold, consistently ranked Top 10% — sharing real market insight through weekly video walkthroughs.</span>
+          <span data-lang="zh">溫哥華地產經紀9年，成交超過100套，多年Top 10%經紀——每週分享真實市場睇盤影片。</span>
+        </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-          <a href="#videos" class="bg-white text-slate-900 font-medium px-6 py-3 rounded-full text-center hover:bg-slate-100 transition">Watch My Videos</a>
-          <a href="#contact" class="border border-white/40 font-medium px-6 py-3 rounded-full text-center hover:bg-white/10 transition">Book a Call</a>
+          <a href="#videos" class="bg-white text-slate-900 font-medium px-6 py-3 rounded-full text-center hover:bg-slate-100 transition">
+            <span data-lang="en">Watch My Videos</span><span data-lang="zh">觀看我的影片</span>
+          </a>
+          <a href="#contact" class="border border-white/40 font-medium px-6 py-3 rounded-full text-center hover:bg-white/10 transition">
+            <span data-lang="en">Book a Call</span><span data-lang="zh">預約通話</span>
+          </a>
         </div>
       </div>
       <div class="flex-1 w-full max-w-sm">
         <!-- Replace this placeholder box with a real professional headshot photo -->
-        <div class="aspect-[4/5] rounded-2xl bg-slate-700/50 border border-white/10 flex items-center justify-center text-slate-400 text-sm">
-          [Agent Headshot Photo — still needed, not available from the YouTube channel scrape]
+        <div class="aspect-[4/5] rounded-2xl bg-slate-700/50 border border-white/10 flex items-center justify-center text-slate-400 text-sm text-center px-4">
+          <span data-lang="en">[Agent Headshot Photo — still needed, not available from the YouTube channel scrape]</span>
+          <span data-lang="zh">[經紀人照片 — 尚未提供，YouTube頻道抓取不到這個]</span>
         </div>
       </div>
     </div>
@@ -48,19 +84,19 @@
     <div class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div>
         <p class="text-2xl md:text-3xl font-bold">9+</p>
-        <p class="text-xs md:text-sm text-slate-500">Years Experience</p>
+        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Years Experience</span><span data-lang="zh">年經驗</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">100+</p>
-        <p class="text-xs md:text-sm text-slate-500">Homes Sold</p>
+        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Homes Sold</span><span data-lang="zh">成交套數</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">Top 10%</p>
-        <p class="text-xs md:text-sm text-slate-500">Ranked Agent</p>
+        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Ranked Agent</span><span data-lang="zh">排名經紀</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">73</p>
-        <p class="text-xs md:text-sm text-slate-500">Market Videos</p>
+        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Market Videos</span><span data-lang="zh">市場影片</span></p>
       </div>
     </div>
   </section>
@@ -68,9 +104,12 @@
   <!-- YouTube showcase — the core requested feature -->
   <section id="videos" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
     <div class="text-center mb-10 md:mb-14">
-      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2">Latest Content</p>
-      <h2 class="text-2xl md:text-4xl font-bold">From My YouTube Channel</h2>
-      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Real videos, pulled live from @isabellalui9654 — 73 total on the channel, 6 most recent shown here.</p>
+      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">Latest Content</span><span data-lang="zh">最新內容</span></p>
+      <h2 class="text-2xl md:text-4xl font-bold"><span data-lang="en">From My YouTube Channel</span><span data-lang="zh">來自我的YouTube頻道</span></h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">
+        <span data-lang="en">Real videos, pulled live from @isabellalui9654 — 73 total on the channel, 6 most recent shown here.</span>
+        <span data-lang="zh">真實影片，直接來自 @isabellalui9654 頻道——共73條影片，這裡顯示最新6條。</span>
+      </p>
     </div>
 
     <!-- Mobile-first grid: 1 col on phones, 2 on tablets, 3 on desktop -->
@@ -123,19 +162,21 @@
     </div>
 
     <div class="text-center mt-10">
-      <a href="https://www.youtube.com/@isabellalui9654" target="_blank" rel="noopener" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500">Subscribe on YouTube →</a>
+      <a href="https://www.youtube.com/@isabellalui9654" target="_blank" rel="noopener" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500">
+        <span data-lang="en">Subscribe on YouTube →</span><span data-lang="zh">訂閱YouTube頻道 →</span>
+      </a>
     </div>
   </section>
 
   <!-- About -->
   <section class="bg-slate-50 border-y border-slate-100">
     <div class="max-w-4xl mx-auto px-5 py-16 md:py-24 text-center">
-      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2">About</p>
+      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">About</span><span data-lang="zh">關於我</span></p>
       <h2 class="text-2xl md:text-4xl font-bold mb-6">Isabella Lui</h2>
-      <p class="text-slate-600 md:text-lg leading-relaxed">
+      <p class="text-slate-600 md:text-lg leading-relaxed" data-lang="zh">
         Isabella Lui 2015 年回流溫哥華已10 年，在溫哥華做了9 年的地產經紀，買賣房屋超過100 套，多年的Top 10% 經紀。
       </p>
-      <p class="text-slate-500 mt-4">
+      <p class="text-slate-600 md:text-lg leading-relaxed" data-lang="en">
         Returned to Vancouver in 2015 — 9 years as a local real estate agent, 100+ homes bought and sold,
         consistently ranked in the Top 10% of agents. Shares weekly market walkthroughs on YouTube to help
         buyers make sense of Vancouver's real estate market before they commit.
@@ -145,20 +186,54 @@
 
   <!-- Contact -->
   <section id="contact" class="max-w-2xl mx-auto px-5 py-16 md:py-24 text-center">
-    <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2">Get In Touch</p>
-    <h2 class="text-2xl md:text-4xl font-bold mb-4">Let's Talk About Your Move</h2>
-    <p class="text-slate-500 mb-8">[Placeholder — this form does not send anywhere yet. See README for wiring it to a real backend.]</p>
+    <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">Get In Touch</span><span data-lang="zh">聯絡我</span></p>
+    <h2 class="text-2xl md:text-4xl font-bold mb-4"><span data-lang="en">Let's Talk About Your Move</span><span data-lang="zh">聊聊你的搭遷計劃</span></h2>
+    <p class="text-slate-500 mb-8">
+      <span data-lang="en">[Placeholder — this form does not send anywhere yet. See README for wiring it to a real backend.]</span>
+      <span data-lang="zh">[佔位符 — 這個表單暫時不會送出到任何地方，README 裡有接上真實後端的方法。]</span>
+    </p>
     <form class="flex flex-col gap-4 text-left">
-      <input type="text" placeholder="Your name" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
-      <input type="email" placeholder="Email" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
-      <textarea placeholder="Tell me a bit about what you're looking for" rows="4" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300"></textarea>
-      <button type="submit" class="bg-slate-900 text-white font-medium px-6 py-3 rounded-full hover:bg-slate-700 transition">Send Message</button>
+      <input type="text" data-i18n-placeholder-en="Your name" data-i18n-placeholder-zh="你的名字" placeholder="Your name" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
+      <input type="email" data-i18n-placeholder-en="Email" data-i18n-placeholder-zh="電郵" placeholder="Email" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
+      <textarea data-i18n-placeholder-en="Tell me a bit about what you're looking for" data-i18n-placeholder-zh="簡單說說你在找什麼" placeholder="Tell me a bit about what you're looking for" rows="4" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300"></textarea>
+      <button type="submit" class="bg-slate-900 text-white font-medium px-6 py-3 rounded-full hover:bg-slate-700 transition">
+        <span data-lang="en">Send Message</span><span data-lang="zh">送出訊息</span>
+      </button>
     </form>
   </section>
 
   <footer class="border-t border-slate-100 text-center py-8 text-sm text-slate-400">
-    © 2026 Isabella Lui — Demo template populated with real channel data, not a live business site.
+    <span data-lang="en">© 2026 Isabella Lui — Demo template populated with real channel data, not a live business site.</span>
+    <span data-lang="zh">© 2026 Isabella Lui — Demo模板，已填入真實頻道資料，並非正式營運網站。</span>
   </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'site-lang';
+
+      function applyPlaceholders(lang) {
+        document.querySelectorAll('[data-i18n-placeholder-' + lang + ']').forEach(function (el) {
+          el.setAttribute('placeholder', el.getAttribute('data-i18n-placeholder-' + lang));
+        });
+      }
+
+      function setLang(lang) {
+        document.documentElement.className = 'lang-' + lang;
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
+        applyPlaceholders(lang);
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+      }
+
+      // Head script already picked the initial language (avoids a flash of
+      // both languages) — just sync the placeholder text to match it.
+      applyPlaceholders(document.documentElement.classList.contains('lang-zh') ? 'zh' : 'en');
+
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        var current = document.documentElement.classList.contains('lang-zh') ? 'zh' : 'en';
+        setLang(current === 'zh' ? 'en' : 'zh');
+      });
+    })();
+  </script>
 
 </body>
 </html>
