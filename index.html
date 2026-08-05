@@ -6,6 +6,9 @@
 <title>Isabella Lui | Vancouver Real Estate Agent</title>
 <meta name="description" content="Isabella Lui — Vancouver real estate agent, 9+ years experience, 100+ homes sold. Demo site — populated with real channel data, photo/contact-form wiring still pending." />
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class' };
+</script>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   .hero-bg { background: linear-gradient(135deg, #1a2b3c 0%, #2d4356 50%, #435b66 100%); }
@@ -14,12 +17,14 @@
   html.lang-zh [data-lang="en"] { display: none; }
 </style>
 <script>
-  // Runs before paint (in <head>) to avoid a flash of both languages at once.
+  // Runs before paint (in <head>) to avoid a flash of both languages/themes.
   (function () {
-    var STORAGE_KEY = 'site-lang';
-    var saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    var lang = (saved === 'en' || saved === 'zh') ? saved : null;
+    var LANG_KEY = 'site-lang';
+    var THEME_KEY = 'site-theme';
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
+    var lang = (savedLang === 'en' || savedLang === 'zh') ? savedLang : null;
     if (!lang) {
       var browserLangs = navigator.languages || [navigator.language || 'en'];
       lang = 'en';
@@ -27,21 +32,33 @@
         if (/^zh/i.test(browserLangs[i])) { lang = 'zh'; break; }
       }
     }
-    document.documentElement.className = 'lang-' + lang;
+
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+    var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : null;
+    if (!theme) {
+      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    document.documentElement.className = 'lang-' + lang + (theme === 'dark' ? ' dark' : '');
   })();
 </script>
 </head>
-<body class="bg-white text-slate-800">
+<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors">
 
   <!-- Nav -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-100 dark:border-slate-800">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
       <span class="text-lg font-semibold tracking-tight">Isabella Lui</span>
       <div class="flex items-center gap-3">
-        <button id="lang-toggle" type="button" class="text-xs font-medium border border-slate-200 rounded-full px-3 py-1.5 hover:bg-slate-50 transition" aria-label="Switch language">
+        <button id="theme-toggle" type="button" class="border border-slate-200 dark:border-slate-700 rounded-full p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          <svg class="hidden dark:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+        </button>
+        <button id="lang-toggle" type="button" class="text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-full px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition" aria-label="Switch language">
           <span data-lang="en">中文</span><span data-lang="zh">EN</span>
         </button>
-        <a href="#contact" class="text-sm font-medium bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-slate-700 transition">
+        <a href="#contact" class="text-sm font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2 rounded-full hover:bg-slate-700 dark:hover:bg-slate-200 transition">
           <span data-lang="en">Get In Touch</span><span data-lang="zh">聯絡我</span>
         </a>
       </div>
@@ -80,23 +97,23 @@
   </section>
 
   <!-- Trust bar -->
-  <section class="border-b border-slate-100">
+  <section class="border-b border-slate-100 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div>
         <p class="text-2xl md:text-3xl font-bold">9+</p>
-        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Years Experience</span><span data-lang="zh">年經驗</span></p>
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400"><span data-lang="en">Years Experience</span><span data-lang="zh">年經驗</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">100+</p>
-        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Homes Sold</span><span data-lang="zh">成交套數</span></p>
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400"><span data-lang="en">Homes Sold</span><span data-lang="zh">成交套數</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">Top 10%</p>
-        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Ranked Agent</span><span data-lang="zh">排名經紀</span></p>
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400"><span data-lang="en">Ranked Agent</span><span data-lang="zh">排名經紀</span></p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-bold">73</p>
-        <p class="text-xs md:text-sm text-slate-500"><span data-lang="en">Market Videos</span><span data-lang="zh">市場影片</span></p>
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400"><span data-lang="en">Market Videos</span><span data-lang="zh">市場影片</span></p>
       </div>
     </div>
   </section>
@@ -104,9 +121,9 @@
   <!-- YouTube showcase — the core requested feature -->
   <section id="videos" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
     <div class="text-center mb-10 md:mb-14">
-      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">Latest Content</span><span data-lang="zh">最新內容</span></p>
+      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 dark:text-slate-500 mb-2"><span data-lang="en">Latest Content</span><span data-lang="zh">最新內容</span></p>
       <h2 class="text-2xl md:text-4xl font-bold"><span data-lang="en">From My YouTube Channel</span><span data-lang="zh">來自我的YouTube頻道</span></h2>
-      <p class="text-slate-500 mt-3 max-w-xl mx-auto">
+      <p class="text-slate-500 dark:text-slate-400 mt-3 max-w-xl mx-auto">
         <span data-lang="en">Real videos, pulled live from @isabellalui9654 — 73 total on the channel, 6 most recent shown here.</span>
         <span data-lang="zh">真實影片，直接來自 @isabellalui9654 頻道——共73條影片，這裡顯示最新6條。</span>
       </p>
@@ -162,21 +179,21 @@
     </div>
 
     <div class="text-center mt-10">
-      <a href="https://www.youtube.com/@isabellalui9654" target="_blank" rel="noopener" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500">
+      <a href="https://www.youtube.com/@isabellalui9654" target="_blank" rel="noopener" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500 dark:hover:text-slate-300">
         <span data-lang="en">Subscribe on YouTube →</span><span data-lang="zh">訂閱YouTube頻道 →</span>
       </a>
     </div>
   </section>
 
   <!-- About -->
-  <section class="bg-slate-50 border-y border-slate-100">
+  <section class="bg-slate-50 dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
     <div class="max-w-4xl mx-auto px-5 py-16 md:py-24 text-center">
-      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">About</span><span data-lang="zh">關於我</span></p>
+      <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 dark:text-slate-500 mb-2"><span data-lang="en">About</span><span data-lang="zh">關於我</span></p>
       <h2 class="text-2xl md:text-4xl font-bold mb-6">Isabella Lui</h2>
-      <p class="text-slate-600 md:text-lg leading-relaxed" data-lang="zh">
+      <p class="text-slate-600 dark:text-slate-300 md:text-lg leading-relaxed" data-lang="zh">
         Isabella Lui 2015 年回流溫哥華已10 年，在溫哥華做了9 年的地產經紀，買賣房屋超過100 套，多年的Top 10% 經紀。
       </p>
-      <p class="text-slate-600 md:text-lg leading-relaxed" data-lang="en">
+      <p class="text-slate-600 dark:text-slate-300 md:text-lg leading-relaxed" data-lang="en">
         Returned to Vancouver in 2015 — 9 years as a local real estate agent, 100+ homes bought and sold,
         consistently ranked in the Top 10% of agents. Shares weekly market walkthroughs on YouTube to help
         buyers make sense of Vancouver's real estate market before they commit.
@@ -186,30 +203,31 @@
 
   <!-- Contact -->
   <section id="contact" class="max-w-2xl mx-auto px-5 py-16 md:py-24 text-center">
-    <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2"><span data-lang="en">Get In Touch</span><span data-lang="zh">聯絡我</span></p>
+    <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 dark:text-slate-500 mb-2"><span data-lang="en">Get In Touch</span><span data-lang="zh">聯絡我</span></p>
     <h2 class="text-2xl md:text-4xl font-bold mb-4"><span data-lang="en">Let's Talk About Your Move</span><span data-lang="zh">聊聊你的搭遷計劃</span></h2>
-    <p class="text-slate-500 mb-8">
+    <p class="text-slate-500 dark:text-slate-400 mb-8">
       <span data-lang="en">[Placeholder — this form does not send anywhere yet. See README for wiring it to a real backend.]</span>
       <span data-lang="zh">[佔位符 — 這個表單暫時不會送出到任何地方，README 裡有接上真實後端的方法。]</span>
     </p>
     <form class="flex flex-col gap-4 text-left">
-      <input type="text" data-i18n-placeholder-en="Your name" data-i18n-placeholder-zh="你的名字" placeholder="Your name" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
-      <input type="email" data-i18n-placeholder-en="Email" data-i18n-placeholder-zh="電郵" placeholder="Email" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300" />
-      <textarea data-i18n-placeholder-en="Tell me a bit about what you're looking for" data-i18n-placeholder-zh="簡單說說你在找什麼" placeholder="Tell me a bit about what you're looking for" rows="4" class="border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300"></textarea>
-      <button type="submit" class="bg-slate-900 text-white font-medium px-6 py-3 rounded-full hover:bg-slate-700 transition">
+      <input type="text" data-i18n-placeholder-en="Your name" data-i18n-placeholder-zh="你的名字" placeholder="Your name" class="border border-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-600" />
+      <input type="email" data-i18n-placeholder-en="Email" data-i18n-placeholder-zh="電郵" placeholder="Email" class="border border-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-600" />
+      <textarea data-i18n-placeholder-en="Tell me a bit about what you're looking for" data-i18n-placeholder-zh="簡單說說你在找什麼" placeholder="Tell me a bit about what you're looking for" rows="4" class="border border-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-600"></textarea>
+      <button type="submit" class="bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-medium px-6 py-3 rounded-full hover:bg-slate-700 dark:hover:bg-slate-200 transition">
         <span data-lang="en">Send Message</span><span data-lang="zh">送出訊息</span>
       </button>
     </form>
   </section>
 
-  <footer class="border-t border-slate-100 text-center py-8 text-sm text-slate-400">
+  <footer class="border-t border-slate-100 dark:border-slate-800 text-center py-8 text-sm text-slate-400 dark:text-slate-500">
     <span data-lang="en">© 2026 Isabella Lui — Demo template populated with real channel data, not a live business site.</span>
     <span data-lang="zh">© 2026 Isabella Lui — Demo模板，已填入真實頻道資料，並非正式營運網站。</span>
   </footer>
 
   <script>
     (function () {
-      var STORAGE_KEY = 'site-lang';
+      var LANG_KEY = 'site-lang';
+      var THEME_KEY = 'site-theme';
 
       function applyPlaceholders(lang) {
         document.querySelectorAll('[data-i18n-placeholder-' + lang + ']').forEach(function (el) {
@@ -218,20 +236,42 @@
       }
 
       function setLang(lang) {
-        document.documentElement.className = 'lang-' + lang;
+        document.documentElement.classList.toggle('lang-en', lang === 'en');
+        document.documentElement.classList.toggle('lang-zh', lang === 'zh');
         document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
         applyPlaceholders(lang);
-        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
       }
 
-      // Head script already picked the initial language (avoids a flash of
-      // both languages) — just sync the placeholder text to match it.
+      function setTheme(theme) {
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+
+      // Head script already picked the initial language/theme (avoids a flash) —
+      // just sync the placeholder text and wire up the toggle buttons here.
       applyPlaceholders(document.documentElement.classList.contains('lang-zh') ? 'zh' : 'en');
 
       document.getElementById('lang-toggle').addEventListener('click', function () {
         var current = document.documentElement.classList.contains('lang-zh') ? 'zh' : 'en';
         setLang(current === 'zh' ? 'en' : 'zh');
       });
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // If the user never manually chose a theme, keep following the OS setting live.
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+          var manuallySet = null;
+          try { manuallySet = localStorage.getItem(THEME_KEY); } catch (err) {}
+          if (!manuallySet) {
+            document.documentElement.classList.toggle('dark', e.matches);
+          }
+        });
+      }
     })();
   </script>
 
