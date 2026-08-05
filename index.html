@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>[Agent Name] | Real Estate — Vancouver</title>
-<meta name="description" content="Vancouver real estate agent — demo site template. Replace all bracketed placeholders with real content." />
+<title>Isabella Lui | Vancouver Real Estate Agent</title>
+<meta name="description" content="Isabella Lui — Vancouver real estate agent, 9+ years experience, 100+ homes sold. Demo site — populated with real channel data, photo/contact-form wiring still pending." />
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -17,7 +17,7 @@
   <!-- Nav -->
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
-      <span class="text-lg font-semibold tracking-tight">[Agent Name]</span>
+      <span class="text-lg font-semibold tracking-tight">Isabella Lui</span>
       <a href="#contact" class="text-sm font-medium bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-slate-700 transition">Get In Touch</a>
     </nav>
   </header>
@@ -27,8 +27,8 @@
     <div class="max-w-6xl mx-auto px-5 py-16 md:py-28 flex flex-col md:flex-row items-center gap-10">
       <div class="flex-1 text-center md:text-left">
         <p class="uppercase tracking-widest text-xs md:text-sm text-slate-300 mb-3">Vancouver Real Estate Agent</p>
-        <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">[Agent Tagline —<br class="hidden md:block" /> e.g. "Your Trusted Guide Home"]</h1>
-        <p class="text-slate-200 md:text-lg mb-8 max-w-md mx-auto md:mx-0">[Short 1–2 sentence bio hook — what makes this agent different. Replace with real copy.]</p>
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">Isabella Lui<br class="hidden md:block" /> 帶你去看房</h1>
+        <p class="text-slate-200 md:text-lg mb-8 max-w-md mx-auto md:mx-0">9 years as a Vancouver real estate agent, 100+ homes sold, consistently ranked Top 10% — sharing real market insight through weekly video walkthroughs.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
           <a href="#videos" class="bg-white text-slate-900 font-medium px-6 py-3 rounded-full text-center hover:bg-slate-100 transition">Watch My Videos</a>
           <a href="#contact" class="border border-white/40 font-medium px-6 py-3 rounded-full text-center hover:bg-white/10 transition">Book a Call</a>
@@ -37,7 +37,7 @@
       <div class="flex-1 w-full max-w-sm">
         <!-- Replace this placeholder box with a real professional headshot photo -->
         <div class="aspect-[4/5] rounded-2xl bg-slate-700/50 border border-white/10 flex items-center justify-center text-slate-400 text-sm">
-          [Agent Headshot Photo]
+          [Agent Headshot Photo — still needed, not available from the YouTube channel scrape]
         </div>
       </div>
     </div>
@@ -47,20 +47,20 @@
   <section class="border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div>
-        <p class="text-2xl md:text-3xl font-bold">[X]+</p>
+        <p class="text-2xl md:text-3xl font-bold">9+</p>
         <p class="text-xs md:text-sm text-slate-500">Years Experience</p>
       </div>
       <div>
-        <p class="text-2xl md:text-3xl font-bold">[X]+</p>
+        <p class="text-2xl md:text-3xl font-bold">100+</p>
         <p class="text-xs md:text-sm text-slate-500">Homes Sold</p>
       </div>
       <div>
-        <p class="text-2xl md:text-3xl font-bold">[X]★</p>
-        <p class="text-xs md:text-sm text-slate-500">Client Rating</p>
+        <p class="text-2xl md:text-3xl font-bold">Top 10%</p>
+        <p class="text-xs md:text-sm text-slate-500">Ranked Agent</p>
       </div>
       <div>
-        <p class="text-2xl md:text-3xl font-bold">[X]K</p>
-        <p class="text-xs md:text-sm text-slate-500">YouTube Subscribers</p>
+        <p class="text-2xl md:text-3xl font-bold">73</p>
+        <p class="text-xs md:text-sm text-slate-500">Market Videos</p>
       </div>
     </div>
   </section>
@@ -70,7 +70,7 @@
     <div class="text-center mb-10 md:mb-14">
       <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2">Latest Content</p>
       <h2 class="text-2xl md:text-4xl font-bold">From My YouTube Channel</h2>
-      <p class="text-slate-500 mt-3 max-w-xl mx-auto">[Replace with a real embedded YouTube playlist or individual video IDs — see comment in the HTML source for the exact swap.]</p>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Real videos, pulled live from @isabellalui9654 — 73 total on the channel, 6 most recent shown here.</p>
     </div>
 
     <!-- Mobile-first grid: 1 col on phones, 2 on tablets, 3 on desktop -->
@@ -84,58 +84,46 @@
         </div>
         The aspect-video class keeps it responsive at any screen width — required for mobile-first.
       -->
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/CC2GvmofuF8" title="溫哥華樓市見底了嗎？地產經紀揭秘市場復甦的關鍵信號！" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 1]</p>
+        <p class="mt-3 font-medium text-sm">溫哥華樓市見底了嗎？地產經紀揭秘市場復甦的關鍵信號！</p>
       </div>
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/VeY6FcdrKxA" title="Richmond 執到寶? Concord Monet 2房+Den只需70萬頭" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 2]</p>
+        <p class="mt-3 font-medium text-sm">Richmond 執到寶? Concord Monet 2房+Den只需70萬頭！步行到公園、商場及天車站</p>
       </div>
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/VKXPf8pXFlM" title="Standard vs NuVo｜Metrotown兩大新盤對決" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 3]</p>
+        <p class="mt-3 font-medium text-sm">Standard vs NuVo｜Metrotown兩大新盤對決，邊個更值得買？</p>
       </div>
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/wb6FhfPxwnM" title="溫東40幾萬起 FRAME 實地睇盤" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 4]</p>
+        <p class="mt-3 font-medium text-sm">😱溫東＄40幾萬起？竟然仲有尾盤！FRAME 實地睇盤 | 近天車 | Move-in Ready</p>
       </div>
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/106FfQNUae8" title="Concord Metrotown 最新優惠曝光" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 5]</p>
+        <p class="mt-3 font-medium text-sm">Concord Metrotown 最新優惠曝光！實樓開箱＋密封露台實測</p>
       </div>
-      <div class="video-card group cursor-pointer">
-        <div class="aspect-video rounded-xl bg-slate-200 flex items-center justify-center relative overflow-hidden">
-          <div class="play-icon transition-transform duration-200 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-            <div class="w-0 h-0 border-t-8 border-b-8 border-l-[14px] border-t-transparent border-b-transparent border-l-slate-800 ml-1"></div>
-          </div>
+      <div class="video-card group">
+        <div class="aspect-video rounded-xl overflow-hidden">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/wxraG1CvTNQ" title="$69萬入主溫西 UBC旁交通＋名校區 Townhouse" frameborder="0" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="mt-3 font-medium">[Video Title Placeholder 6]</p>
+        <p class="mt-3 font-medium text-sm">$69萬入主溫西？UBC旁交通＋名校區 Townhouse 實拍 | 溫哥華買房攻略</p>
       </div>
     </div>
 
     <div class="text-center mt-10">
-      <a href="#" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500">Subscribe on YouTube →</a>
+      <a href="https://www.youtube.com/@isabellalui9654" target="_blank" rel="noopener" class="text-sm font-medium underline underline-offset-4 hover:text-slate-500">Subscribe on YouTube →</a>
     </div>
   </section>
 
@@ -143,11 +131,14 @@
   <section class="bg-slate-50 border-y border-slate-100">
     <div class="max-w-4xl mx-auto px-5 py-16 md:py-24 text-center">
       <p class="uppercase tracking-widest text-xs md:text-sm text-slate-400 mb-2">About</p>
-      <h2 class="text-2xl md:text-4xl font-bold mb-6">[Agent Name]</h2>
+      <h2 class="text-2xl md:text-4xl font-bold mb-6">Isabella Lui</h2>
       <p class="text-slate-600 md:text-lg leading-relaxed">
-        [Full bio placeholder — background, specialty neighborhoods, why clients choose to work with this agent,
-        and a mention of the YouTube channel as part of their approach to client education. Replace with real copy
-        written in the agent's own voice.]
+        Isabella Lui 2015 年回流溫哥華已10 年，在溫哥華做了9 年的地產經紀，買賣房屋超過100 套，多年的Top 10% 經紀。
+      </p>
+      <p class="text-slate-500 mt-4">
+        Returned to Vancouver in 2015 — 9 years as a local real estate agent, 100+ homes bought and sold,
+        consistently ranked in the Top 10% of agents. Shares weekly market walkthroughs on YouTube to help
+        buyers make sense of Vancouver's real estate market before they commit.
       </p>
     </div>
   </section>
@@ -166,7 +157,7 @@
   </section>
 
   <footer class="border-t border-slate-100 text-center py-8 text-sm text-slate-400">
-    © 2026 [Agent Name] — Demo template, not a live business site.
+    © 2026 Isabella Lui — Demo template populated with real channel data, not a live business site.
   </footer>
 
 </body>
